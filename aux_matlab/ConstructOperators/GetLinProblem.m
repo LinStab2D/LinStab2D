@@ -144,9 +144,9 @@ function [L0,idx] = GetLinProblem(mesh,BF,model,mkx,floquetExp)
     
     if floquetExp ~= 0
         II = speye(size(DZ));
+        D2Z  = D2Z  + 2i*floquetExp*DZ + (1i*floquetExp)^2*II;
         DZ   = DZ   + 1i*floquetExp*II  ;
         D2RZ = D2RZ + 1i*floquetExp*II  ;
-        D2Z  = D2Z  + 2i*floquetExp*DZ + (1i*floquetExp)^2*II;
     end
 
     %get coefficients of the linear operator
